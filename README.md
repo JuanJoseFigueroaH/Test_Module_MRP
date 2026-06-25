@@ -27,37 +27,45 @@ docker-compose up --build
 
 ### Autenticación
 
+**Requisitos de contraseña:**
+- Mínimo 8 caracteres
+- Al menos una letra mayúscula (A-Z)
+- Al menos una letra minúscula (a-z)
+- Al menos un número (0-9)
+
+Ejemplo válido: `Password1`, `Admin123`, `Test1234`
+
 ```bash
 # Registrar usuario
 curl -X POST http://localhost:8080/api/auth/register \
   -H "Content-Type: application/json" \
-  -d '{"name": "Admin", "email": "admin@test.com", "password": "123456"}'
+  -d '{"name": "Admin", "email": "admin@test.com", "password": "Admin123"}'
 
 # Login
 curl -X POST http://localhost:8080/api/auth/login \
   -H "Content-Type: application/json" \
-  -d '{"email": "admin@test.com", "password": "123456"}'
+  -d '{"email": "admin@test.com", "password": "Admin123"}'
 ```
 
 ### Productos
 
 ```bash
 # Crear producto
-curl -X POST http://localhost:8080/products \
+curl -X POST http://localhost:8080/api/products \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer <TOKEN>" \
   -d '{"name": "Zapato"}'
 
 # Listar productos
-curl -X GET http://localhost:8080/products \
+curl -X GET http://localhost:8080/api/products \
   -H "Authorization: Bearer <TOKEN>"
 
 # Obtener producto por ID
-curl -X GET http://localhost:8080/products/1 \
+curl -X GET http://localhost:8080/api/products/1 \
   -H "Authorization: Bearer <TOKEN>"
 
 # Eliminar producto
-curl -X DELETE http://localhost:8080/products/1 \
+curl -X DELETE http://localhost:8080/api/products/1 \
   -H "Authorization: Bearer <TOKEN>"
 ```
 
@@ -65,17 +73,17 @@ curl -X DELETE http://localhost:8080/products/1 \
 
 ```bash
 # Agregar material a producto
-curl -X POST http://localhost:8080/products/1/materials \
+curl -X POST http://localhost:8080/api/products/1/materials \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer <TOKEN>" \
   -d '{"material": "Cuero", "quantity": 2}'
 
 # Listar materiales de un producto
-curl -X GET http://localhost:8080/products/1/materials \
+curl -X GET http://localhost:8080/api/products/1/materials \
   -H "Authorization: Bearer <TOKEN>"
 
 # Eliminar material del BOM
-curl -X DELETE http://localhost:8080/bom/1 \
+curl -X DELETE http://localhost:8080/api/products/1/materials/1 \
   -H "Authorization: Bearer <TOKEN>"
 ```
 
@@ -83,7 +91,7 @@ curl -X DELETE http://localhost:8080/bom/1 \
 
 ```bash
 # Calcular materiales necesarios para producir 100 unidades
-curl -X GET "http://localhost:8080/production/calculate?productId=1&quantity=100" \
+curl -X GET "http://localhost:8080/api/production/calculate?productId=1&quantity=100" \
   -H "Authorization: Bearer <TOKEN>"
 ```
 
@@ -91,7 +99,7 @@ curl -X GET "http://localhost:8080/production/calculate?productId=1&quantity=100
 
 ```bash
 # Listar operadores (desde JSONPlaceholder)
-curl -X GET http://localhost:8080/operators \
+curl -X GET http://localhost:8080/api/operators \
   -H "Authorization: Bearer <TOKEN>"
 ```
 
