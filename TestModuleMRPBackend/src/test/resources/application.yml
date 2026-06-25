@@ -1,0 +1,30 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: mrp-bom-module-test
+
+  r2dbc:
+    url: r2dbc:h2:mem:///testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password:
+
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+
+external:
+  api:
+    operators:
+      url: https://jsonplaceholder.typicode.com
+      timeout: 5000
+
+jwt:
+  secret: QuantaMRPSecretKeyForJWTTokenGenerationMustBeAtLeast256BitsLong2024TestKey
+  expiration: 86400000
+
+logging:
+  level:
+    root: WARN
