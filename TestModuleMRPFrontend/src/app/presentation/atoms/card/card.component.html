@@ -1,0 +1,9 @@
+<div class="bg-white rounded-xl shadow-sm border border-secondary-200 overflow-hidden">
+  <div *ngIf="title" class="px-6 py-4 border-b border-secondary-200 bg-secondary-50">
+    <h3 class="text-lg font-semibold text-secondary-800">{{ title }}</h3>
+    <p *ngIf="subtitle" class="text-sm text-secondary-500 mt-1">{{ subtitle }}</p>
+  </div>
+  <div [class]="'p-' + padding">
+    <ng-content></ng-content>
+  </div>
+</div>

@@ -1,0 +1,90 @@
+<div class="space-y-6">
+  <div>
+    <h1 class="text-2xl font-bold text-secondary-800">Inicio</h1>
+    <p class="text-secondary-500 mt-1">Bienvenido a QUANTA MRP - Módulo de Lista de Materiales</p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="bg-white rounded-xl shadow-sm border border-secondary-200 p-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-sm font-medium text-secondary-500">Total Productos</p>
+          <p class="text-3xl font-bold text-secondary-800 mt-2">{{ productCount() }}</p>
+        </div>
+        <div class="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center">
+          <svg class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-sm border border-secondary-200 p-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-sm font-medium text-secondary-500">Operadores Activos</p>
+          <p class="text-3xl font-bold text-secondary-800 mt-2">{{ operatorCount() }}</p>
+        </div>
+        <div class="w-12 h-12 bg-success-500/10 rounded-lg flex items-center justify-center">
+          <svg class="w-6 h-6 text-success-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+    <a routerLink="/products" 
+       class="group flex items-center gap-4 p-5 bg-white rounded-xl border border-secondary-200 hover:border-primary-300 hover:shadow-lg transition-all duration-300">
+      <div class="w-12 h-12 bg-gradient-to-br from-primary-500 to-primary-700 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
+        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+        </svg>
+      </div>
+      <div>
+        <p class="font-semibold text-secondary-800 group-hover:text-primary-600 transition-colors">Agregar Producto</p>
+        <p class="text-sm text-secondary-500">Crear nuevo producto</p>
+      </div>
+    </a>
+    
+    <a routerLink="/production" 
+       class="group flex items-center gap-4 p-5 bg-white rounded-xl border border-secondary-200 hover:border-emerald-300 hover:shadow-lg transition-all duration-300">
+      <div class="w-12 h-12 bg-gradient-to-br from-emerald-500 to-emerald-700 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
+        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+        </svg>
+      </div>
+      <div>
+        <p class="font-semibold text-secondary-800 group-hover:text-emerald-600 transition-colors">Calcular</p>
+        <p class="text-sm text-secondary-500">Materiales de producción</p>
+      </div>
+    </a>
+
+    <a routerLink="/products" 
+       class="group flex items-center gap-4 p-5 bg-white rounded-xl border border-secondary-200 hover:border-amber-300 hover:shadow-lg transition-all duration-300">
+      <div class="w-12 h-12 bg-gradient-to-br from-amber-500 to-amber-700 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
+        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+        </svg>
+      </div>
+      <div>
+        <p class="font-semibold text-secondary-800 group-hover:text-amber-600 transition-colors">Gestionar Lista</p>
+        <p class="text-sm text-secondary-500">Lista de materiales</p>
+      </div>
+    </a>
+
+    <a routerLink="/operators" 
+       class="group flex items-center gap-4 p-5 bg-white rounded-xl border border-secondary-200 hover:border-violet-300 hover:shadow-lg transition-all duration-300">
+      <div class="w-12 h-12 bg-gradient-to-br from-violet-500 to-violet-700 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
+        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+        </svg>
+      </div>
+      <div>
+        <p class="font-semibold text-secondary-800 group-hover:text-violet-600 transition-colors">Operadores</p>
+        <p class="text-sm text-secondary-500">Ver equipo de trabajo</p>
+      </div>
+    </a>
+  </div>
+</div>

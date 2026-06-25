@@ -1,0 +1,147 @@
+<div class="space-y-4 lg:space-y-6">
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <div class="flex items-center gap-3 sm:gap-4">
+      <a routerLink="/products" class="p-2 hover:bg-secondary-100 rounded-lg transition-colors">
+        <svg class="w-5 h-5 text-secondary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+        </svg>
+      </a>
+      <div>
+        <h1 class="text-xl lg:text-2xl font-bold text-secondary-800">Lista de Materiales</h1>
+        <p class="text-secondary-500 mt-1 text-sm" *ngIf="product()">Producto: <span class="font-medium text-secondary-700">{{ product()!.name }}</span></p>
+      </div>
+    </div>
+    <app-button (onClick)="openAddMaterialModal()">
+      <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+      </svg>
+      <span class="hidden sm:inline">Agregar Material</span>
+      <span class="sm:hidden">Agregar</span>
+    </app-button>
+  </div>
+
+  <app-card class="hidden md:block">
+    <div class="overflow-x-auto">
+      <table class="w-full">
+        <thead>
+          <tr class="bg-secondary-50 border-b border-secondary-200">
+            <th class="px-6 py-3 text-left text-xs font-semibold text-secondary-600 uppercase tracking-wider">ID</th>
+            <th class="px-6 py-3 text-left text-xs font-semibold text-secondary-600 uppercase tracking-wider">Material</th>
+            <th class="px-6 py-3 text-left text-xs font-semibold text-secondary-600 uppercase tracking-wider">Cantidad por Unidad</th>
+            <th class="px-6 py-3 text-right text-xs font-semibold text-secondary-600 uppercase tracking-wider">Acciones</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-secondary-200">
+          <tr *ngFor="let item of bomItems()" class="hover:bg-secondary-50 transition-colors">
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-secondary-700">{{ item.id }}</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-secondary-800">{{ item.material }}</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-secondary-700">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-100 text-primary-800">
+                {{ item.quantity }} unidades
+              </span>
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap text-right text-sm">
+              <button (click)="deleteBomItem(item)" 
+                      class="text-danger-500 hover:text-danger-700">
+                Eliminar
+              </button>
+            </td>
+          </tr>
+          <tr *ngIf="bomItems().length === 0">
+            <td colspan="4" class="px-6 py-12 text-center text-secondary-500">
+              <div class="flex flex-col items-center">
+                <svg class="w-12 h-12 text-secondary-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                </svg>
+                <p class="text-lg font-medium">Sin materiales en la lista</p>
+                <p class="text-sm">Agrega los materiales necesarios para producir este producto</p>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </app-card>
+
+  <div class="md:hidden space-y-3">
+    <div *ngFor="let item of bomItems()" 
+         class="bg-white rounded-xl border border-secondary-200 p-4 shadow-sm">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="font-semibold text-secondary-800">{{ item.material }}</p>
+          <p class="text-xs text-secondary-500 mt-1">ID: {{ item.id }}</p>
+        </div>
+        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-primary-100 text-primary-800">
+          {{ item.quantity }} uds
+        </span>
+      </div>
+      <div class="mt-3 pt-3 border-t border-secondary-100">
+        <button (click)="deleteBomItem(item)" 
+                class="w-full py-2 px-3 bg-red-50 text-danger-500 rounded-lg text-sm font-medium">
+          Eliminar
+        </button>
+      </div>
+    </div>
+    <div *ngIf="bomItems().length === 0" class="bg-white rounded-xl border border-secondary-200 p-8 text-center">
+      <svg class="w-12 h-12 text-secondary-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+      </svg>
+      <p class="text-lg font-medium text-secondary-700">Sin materiales</p>
+      <p class="text-sm text-secondary-500">Agrega materiales para este producto</p>
+    </div>
+  </div>
+
+  <app-modal [isOpen]="isModalOpen()" title="Agregar Material" (close)="closeModal()">
+    <form [formGroup]="materialForm" (ngSubmit)="addMaterial()">
+      <div class="space-y-4">
+        <div>
+          <label for="materialName" class="block text-sm font-medium text-secondary-700 mb-2">Nombre del Material</label>
+          <input
+            type="text"
+            id="materialName"
+            formControlName="material"
+            placeholder="ej., Cuero, Suela, Cordones"
+            class="w-full px-4 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all"
+            [ngClass]="{'border-red-500': f['material'].touched && f['material'].invalid, 'border-secondary-300': !(f['material'].touched && f['material'].invalid)}"
+          />
+          <div *ngIf="f['material'].touched && f['material'].invalid" class="text-red-500 text-sm mt-1">
+            <span *ngIf="f['material'].errors?.['required']">El material es requerido</span>
+            <span *ngIf="f['material'].errors?.['minlength']">Mínimo 2 caracteres</span>
+          </div>
+        </div>
+        <div>
+          <label for="quantity" class="block text-sm font-medium text-secondary-700 mb-2">Cantidad por Unidad</label>
+          <input
+            type="number"
+            id="quantity"
+            formControlName="quantity"
+            placeholder="ej., 2"
+            class="w-full px-4 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all"
+            [ngClass]="{'border-red-500': f['quantity'].touched && f['quantity'].invalid, 'border-secondary-300': !(f['quantity'].touched && f['quantity'].invalid)}"
+          />
+          <div *ngIf="f['quantity'].touched && f['quantity'].invalid" class="text-red-500 text-sm mt-1">
+            <span *ngIf="f['quantity'].errors?.['required']">La cantidad es requerida</span>
+            <span *ngIf="f['quantity'].errors?.['min']">Debe ser al menos 1</span>
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-end gap-3 mt-6">
+        <app-button variant="secondary" (onClick)="closeModal()">Cancelar</app-button>
+        <app-button type="submit" [loading]="isAdding()" [disabled]="materialForm.invalid">
+          Agregar Material
+        </app-button>
+      </div>
+    </form>
+  </app-modal>
+
+  <app-confirm-dialog
+    [isOpen]="isDeleteDialogOpen()"
+    title="Eliminar Material"
+    [message]="'¿Estás seguro de que deseas eliminar el material \'' + (itemToDelete()?.material || '') + '\' de la lista? Esta acción no se puede deshacer.'"
+    confirmText="Eliminar"
+    cancelText="Cancelar"
+    type="danger"
+    (confirm)="confirmDelete()"
+    (cancel)="closeDeleteDialog()">
+  </app-confirm-dialog>
+</div>
